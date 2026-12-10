@@ -3,7 +3,8 @@ on:
   push:
     branches: [main]
   pull_request:
-permissions: {}
+permissions:
+  contents: read
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
@@ -11,8 +12,6 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: read
     steps:
       - name: Clone repository
         uses: actions/checkout@v7.0.1
@@ -30,8 +29,6 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: read
     steps:
       - name: Clone repository
         uses: actions/checkout@v7.0.1
@@ -49,8 +46,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: read
     steps:
       - name: Clone repository
         uses: actions/checkout@v7.0.1

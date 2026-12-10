@@ -2,7 +2,8 @@ name: Publish on GitHub Pages
 on:
   push:
     branches: [main]
-permissions: {}
+permissions:
+  contents: read
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -34,12 +35,12 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
     steps:
       - name: Deploy
         id: deployment
